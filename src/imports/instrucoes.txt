@@ -1,0 +1,177 @@
+Atualize o protótipo existente do Matadle para representar corretamente a versão atual do projeto.
+
+Utilize o protótipo já criado como base. Preserve a identidade visual existente, incluindo logotipo, tipografia, paleta, estilo minimalista, campo de busca, botões, espaçamentos e organização geral da interface. Não redesenhe toda a aplicação sem necessidade: concentre-se em atualizar a tabela, os feedbacks visuais e os diferentes estados da jogabilidade.
+
+OBJETIVO DA ATUALIZAÇÃO
+
+A versão anterior utilizava somente cinco atributos e não possuía o estado “parcialmente correto”. A nova versão deve apresentar sete atributos e três possibilidades de comparação:
+
+• Correto: fundo verde e ícone “✓”.
+• Parcialmente correto: fundo amarelo ou âmbar e ícone “≈”.
+• Incorreto: fundo vermelho e ícone “×”.
+
+Não comunicar o resultado apenas pela cor. Todas as células devem combinar cor e ícone, mantendo contraste suficiente para a leitura dos textos.
+
+ESTRUTURA DA TABELA
+
+Adicionar uma primeira coluna separada chamada “Animal”, contendo:
+
+• fotografia corretamente identificada da espécie;
+• nome popular;
+• nome científico em tamanho menor.
+
+A coluna “Animal” não deve ser contada como um atributo.
+
+Depois dela, apresentar exatamente sete colunas de atributos, nesta ordem:
+
+1. Classe;
+2. Dieta;
+3. Bioma principal;
+4. Locomoção;
+5. Período de atividade;
+6. Porte;
+7. Estado de conservação.
+
+Manter os mesmos títulos, dimensões, alinhamentos e espaçamentos em todas as telas. Não remover ou trocar a ordem dos sete atributos.
+
+ANIMAL SECRETO UTILIZADO NA SIMULAÇÃO
+
+O animal secreto do dia será o mico-leão-dourado (Leontopithecus rosalia).
+
+Seus valores de referência são:
+
+• Classe: Mamífero;
+• Dieta: Onívora;
+• Bioma principal: Mata Atlântica;
+• Locomoção: Arbórea;
+• Período de atividade: Diurno;
+• Porte: Pequeno;
+• Estado de conservação: Em Perigo — EN.
+
+O animal secreto não deve ser revelado visualmente antes da tela de vitória.
+
+REGRAS DO ESTADO PARCIALMENTE CORRETO
+
+O estado parcialmente correto não deve ser aplicado aleatoriamente.
+
+Usá-lo somente nas seguintes situações:
+
+1. Locomoção:
+quando o palpite possuir pelo menos uma forma de locomoção igual à do animal secreto, mas também possuir outra forma diferente.
+
+Exemplo:
+“Arbórea” comparada com “Arbórea e terrestre” = parcialmente correto.
+
+2. Porte:
+utilizar a escala ordenada Pequeno < Médio < Grande.
+
+Categorias vizinhas = parcialmente correto.
+Categorias separadas por dois níveis = incorreto.
+
+Exemplos:
+Pequeno comparado com Médio = parcialmente correto.
+Pequeno comparado com Grande = incorreto.
+
+Para classe, dieta, bioma principal, período de atividade e estado de conservação, exigir correspondência exata. Não utilizar o estado parcialmente correto no atributo de conservação.
+
+CRIAR QUATRO TELAS COMO ESTADOS SUCESSIVOS DA MESMA PARTIDA
+
+As telas 2, 3 e 4 devem ser cumulativas, mantendo os palpites anteriores visíveis para representar claramente a progressão da partida.
+
+TELA 1 — ESTADO INICIAL VAZIO
+
+• Manter o logotipo do Matadle.
+• Exibir uma instrução curta sobre descobrir o animal do dia.
+• Exibir o campo de busca ou seleção de animal.
+• Exibir o botão para confirmar o palpite.
+• Não mostrar nenhuma linha de animal.
+• Manter a tabela de resultados oculta neste estado.
+• O visual deve transmitir que nenhuma tentativa foi realizada.
+
+TELA 2 — PRIMEIRO PALPITE, TODOS OS ATRIBUTOS INCORRETOS
+
+Palpite realizado: jacaré-açu (Melanosuchus niger).
+
+Exibir uma linha com os seguintes valores:
+
+• Classe: Réptil — incorreto, vermelho e “×”;
+• Dieta: Carnívora — incorreto, vermelho e “×”;
+• Bioma principal: Amazônia — incorreto, vermelho e “×”;
+• Locomoção: Semiaquática — incorreto, vermelho e “×”;
+• Período de atividade: Noturno — incorreto, vermelho e “×”;
+• Porte: Grande — incorreto, vermelho e “×”;
+• Estado de conservação: Menos Preocupante — LC — incorreto, vermelho e “×”.
+
+Todos os sete atributos dessa linha devem estar vermelhos. Nenhuma célula pode aparecer verde ou amarela.
+
+TELA 3 — SEGUNDO PALPITE, RESULTADO MISTO
+
+Manter a linha anterior do jacaré-açu visível e acrescentar abaixo dela o novo palpite.
+
+Palpite realizado: macaco-prego-amarelo (Sapajus libidinosus).
+
+Exibir os seguintes valores e estados:
+
+• Classe: Mamífero — correto, verde e “✓”;
+• Dieta: Onívora — correto, verde e “✓”;
+• Bioma principal: Cerrado — incorreto, vermelho e “×”;
+• Locomoção: Arbórea e terrestre — parcialmente correto, amarelo e “≈”;
+• Período de atividade: Diurno — correto, verde e “✓”;
+• Porte: Médio — parcialmente correto, amarelo e “≈”;
+• Estado de conservação: Vulnerável — VU — incorreto, vermelho e “×”.
+
+Essa linha deve possuir exatamente:
+
+• 3 atributos corretos;
+• 2 atributos parcialmente corretos;
+• 2 atributos incorretos.
+
+Para o banco de dados utilizado nesta simulação, considerar “Cerrado” como o valor canônico do campo “Bioma principal” do macaco-prego-amarelo. Isso não significa que a espécie ocorra exclusivamente nesse bioma.
+
+TELA 4 — PALPITE COMPLETAMENTE CORRETO E ESTADO DE VITÓRIA
+
+Manter visíveis as duas tentativas anteriores e acrescentar uma terceira linha.
+
+Palpite realizado: mico-leão-dourado (Leontopithecus rosalia).
+
+Exibir:
+
+• Classe: Mamífero — correto, verde e “✓”;
+• Dieta: Onívora — correto, verde e “✓”;
+• Bioma principal: Mata Atlântica — correto, verde e “✓”;
+• Locomoção: Arbórea — correto, verde e “✓”;
+• Período de atividade: Diurno — correto, verde e “✓”;
+• Porte: Pequeno — correto, verde e “✓”;
+• Estado de conservação: Em Perigo — EN — correto, verde e “✓”.
+
+Todos os sete atributos da linha final devem estar verdes.
+
+Depois do acerto:
+
+• exibir uma mensagem de sucesso, como “Parabéns! Você descobriu o animal do dia em 3 tentativas!”;
+• destacar visualmente o nome e a imagem do mico-leão-dourado;
+• bloquear ou desabilitar o campo de busca;
+• desabilitar o botão de envio de novos palpites;
+• deixar evidente que a partida foi concluída.
+
+LEGENDA E CONSISTÊNCIA VISUAL
+
+Nas telas que possuem resultados, adicionar uma legenda discreta e consistente:
+
+✓ Correto
+≈ Parcialmente correto
+× Incorreto
+
+Utilizar o mesmo tom de verde, amarelo e vermelho em todas as telas.
+
+O amarelo deve possuir texto e ícone escuros para garantir contraste. Evitar texto branco sobre amarelo muito claro.
+
+As quatro telas devem parecer estados sucessivos da mesma interface, e não quatro páginas de estilos diferentes. Não mudar a posição do campo de busca, cabeçalhos ou tabela entre os estados.
+
+Utilizar fotografias realistas e corretamente identificadas das seguintes espécies:
+
+• jacaré-açu — Melanosuchus niger;
+• macaco-prego-amarelo — Sapajus libidinosus;
+• mico-leão-dourado — Leontopithecus rosalia.
+
+Não substituir as imagens por animais genericamente semelhantes ou por outras espécies de jacaré, macaco-prego ou mico-leão.
