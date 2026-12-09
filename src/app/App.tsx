@@ -39,9 +39,9 @@ const STATE = {
   },
   partial: {
     bg: "#F59E0B",
-    text: "#1B1B1B",
+    text: "#000000",
     icon: "≈",
-    indicatorColor: "#1B1B1B",
+    indicatorColor: "#000000",
     chipBorder: "rgba(245,158,11,0.35)",
   },
   incorrect: {
